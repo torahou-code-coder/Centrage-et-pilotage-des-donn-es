@@ -7,7 +7,7 @@ from datetime import datetime
 # 1) Remplace cette URL par le lien CSV publie de TA Google Sheet
 #    (Fichier -> Partager -> Publier sur le web -> format CSV)
 # ------------------------------------------------------------------
-SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRV9jGUt0iyvEfqVoz2WazMCOkTjAkNu1jMxKBFMy08_tl9JLBckX74k-HeZCCqoHJNl0sgPLTTHOUb/pub?output=csv"
+SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfI2mggZrN9OZQhesG0kABUzwLAW8I9NhaUMOHwep5u1MAepI9_NuXpFMHLMGGwzOvCjTGs_FkYE3f/pub?output=csv"
 
 st.set_page_config(page_title="Dashboard de pilotage", layout="wide")
 
