@@ -7,15 +7,9 @@ from datetime import datetime
 # 1) Remplace cette URL par le lien CSV publie de TA Google Sheet
 #    (Fichier -> Partager -> Publier sur le web -> format CSV)
 # ------------------------------------------------------------------
-SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTOAIOFWWI2PJavBVg_4uC7GlysQmdnboNeFN-0d23sDRW_JeZR1uEQLQzkRd0cJDm08kYXrduVpnMF/pub?output=csv"
+SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRV9jGUt0iyvEfqVoz2WazMCOkTjAkNu1jMxKBFMy08_tl9JLBckX74k-HeZCCqoHJNl0sgPLTTHOUb/pub?output=csv"
 
 st.set_page_config(page_title="Dashboard de pilotage", layout="wide")
-
-MONTH_ORDER = [
-    "Jan-2025", "Fev-2025", "Mars-2025", "Avr-2025", "Mai-2025",
-    "Juin-2025", "Juil-2025", "Aout-2025", "Sep-2025", "Oct-2025",
-    "Nov-2025", "Dec-2025",
-]
 
 
 @st.cache_data(ttl=300)
@@ -52,7 +46,7 @@ except Exception as e:
 
 st.caption(f"Derniere actualisation : {datetime.now().strftime('%d/%m/%Y a %H:%M')}")
 
-required_cols = ["Mois", "Client", "Dossier", "Montant facture (EUR)", "Couts (EUR)", "Marge (EUR)", "Statut"]
+required_cols = ["Mois", "MoisNum", "Client", "Dossier", "Montant facture (EUR)", "Couts (EUR)", "Marge (EUR)", "Statut"]
 missing = [c for c in required_cols if c not in df.columns]
 if missing:
     st.error(f"Colonnes manquantes dans la source : {missing}")
@@ -97,13 +91,11 @@ col_a, col_b = st.columns(2)
 with col_a:
     st.subheader("Marge par mois")
     df_month = (
-        df_filtered.groupby("Mois", as_index=False)["Marge (EUR)"].sum()
+        df_filtered.groupby(["Mois", "MoisNum"], as_index=False)["Marge (EUR)"].sum()
     )
-    df_month["ordre"] = df_month["Mois"].apply(
-        lambda m: MONTH_ORDER.index(m) if m in MONTH_ORDER else 99
-    )
-    df_month = df_month.sort_values("ordre")
+    df_month = df_month.sort_values("MoisNum")
     fig_month = px.line(df_month, x="Mois", y="Marge (EUR)", markers=True)
+    fig_month.update_xaxes(categoryorder="array", categoryarray=df_month["Mois"])
     st.plotly_chart(fig_month, use_container_width=True)
 
 with col_b:
